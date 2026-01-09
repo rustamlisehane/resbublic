@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- MOBİL ÜÇÜN MÜTLƏQ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Azerbaycanistan Republic</title>
+    <link rel="stylesheet" href="ok.css">
+</head>
+<body>
+
+<!-- MENU TOGGLE -->
+<input type="checkbox" id="menu-toggle">
+
+<!-- HAMBURGER -->
+<label for="menu-toggle" class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <h2>Azerbaycanistan</h2>
+    <a href="#">Home</a>
+    <a href="#register">Register</a>
+    <a href="#about">About</a>
+    <a href="#">Cabinet</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main-container">
+
+    <!-- REGISTRATION -->
+    <section id="register" class="register-section">
+
+        <h3 class="top-title">Azerbaycanistan Republic</h3>
+        <h1 class="main-title">QEYDİYYAT</h1>
+
+        <form class="register-form" onsubmit="return validateForm()">
+
+            <input type="email" id="email" placeholder="Email address">
+            <input type="password" id="password" placeholder="Password">
+            <input type="text" id="fullname" placeholder="Full name">
+            <textarea id="about" placeholder="Tell us about yourself"></textarea>
+
+            <button type="submit">DONE</button>
+        </form>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <h2>Haqqımızda</h2>
+        <p>
+            AZƏRBAYCANİSTAN ölkəsini digər ölkələrdən fərqləndirən odur ki
+            Azərbaycan adlı ölkə bizi kopyalayıb və bu ölkədə əsas olan meyarlar
+            .........................................................................................................
+        </p>
+    </section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+
+        <h1>QEYDİYYAT TAMAMLANDI</h1>
+
+        <p>
+            Bizi seçdiyiniz üçün təşəkkürlər.<br>
+            Xahiş olunur geri dönüş gözləyəsiniz.<br>
+            Ən qısa zamanda geri dönüş olunacaq.
+        </p>
+
+        <h2>PULLU VƏZİFƏLƏR</h2>
+
+        <p class="job">$2 Parlament üzvü</p>
+        <p class="job">$2 Sədr</p>
+        <p class="job">$3 Prokuror</p>
+        <p class="job">$50 Prezidentin sağ qolu</p>
+        <p class="job">$2 – $15 Nazir</p>
+
+        <p class="note">
+            İcra hakimiyyəti hazırda baxış keçirir.
+            Haranı istədiyinizi bildirə bilərsiniz.
+        </p>
+
+        <button onclick="closeModal()">Bağla</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>@2026</p>
+    <p>Created and prepared in 2026</p>
+</footer>
+
+<!-- ================= JS (HAMISI BİRLƏŞİB) ================= -->
+<script>
+/* FORM + MODAL (SƏNİN KOD) */
+function validateForm() {
+    const inputs = [
+        document.getElementById("email"),
+        document.getElementById("password"),
+        document.getElementById("fullname"),
+        document.getElementById("about")
+    ];
+
+    let allFilled = true;
+
+    inputs.forEach(input => {
+        if (input.value.trim() === "") {
+            input.classList.add("error");
+            allFilled = false;
+        } else {
+            input.classList.remove("error");
+        }
+    });
+
+    if (!allFilled) {
+        alert("Zəhmət olmasa bütün xanaları doldurun!");
+        return false;
+    }
+
+    document.getElementById("successModal").style.display = "flex";
+    return false;
+}
+
+function closeModal() {
+    document.getElementById("successModal").style.display = "none";
+}
+
+/* MENU LOGIC (ƏLAVƏ EDİLƏN) */
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("menu-toggle");
+    const overlay = document.getElementById("overlay");
+
+    // Overlay klik → menu bağlanır
+    overlay.addEventListener("click", () => {
+        menuToggle.checked = false;
+    });
+
+    // Menu linki klik → menu bağlanır
+    document.querySelectorAll(".sidebar a").forEach(link => {
+        link.addEventListener("click", () => {
+            menuToggle.checked = false;
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+
